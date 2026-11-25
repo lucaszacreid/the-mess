@@ -7,6 +7,7 @@ export const GET: APIRoute = ({ site }) => {
   const pages = [
     { path: '/', priority: '1.0' },
     ...offerings.map((o) => ({ path: `/${o.slug}/`, priority: '0.8' })),
+    { path: '/mess-room/', priority: '0.7' },
   ];
   const urls = pages
     .map(

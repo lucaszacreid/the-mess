@@ -704,3 +704,109 @@ main [id] { scroll-margin-top: calc(var(--header-h) + 24px); }
   .page-place, .page-note { font-size: 0.75rem; }
   .page-title { letter-spacing: 0.38em; text-indent: 0.38em; }
 }
+
+/* ---------- The Mess Room (/mess-room/) ---------- */
+.page-title--long { white-space: normal; font-size: clamp(1.5rem, 6vw, 4rem); line-height: 1.4; }
+.room-gallery {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  max-width: 1100px;
+  margin: 0 auto 56px;
+}
+@media (min-width: 768px) { .room-gallery { grid-template-columns: repeat(3, 1fr); gap: 20px; } }
+.room-photo { margin: 0; aspect-ratio: 4 / 3; overflow: hidden; }
+.room-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.room-photo.is-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  border: 1px solid rgba(185, 179, 177, 0.22);
+  color: var(--fg-dim);
+}
+.room-photo svg { width: 44px; fill: none; stroke: currentColor; stroke-width: 1; vector-effect: non-scaling-stroke; opacity: 0.7; }
+.room-photo figcaption { padding-left: 0.3em; font-size: 0.625rem; }
+.room-lede { margin-top: 8px; }
+
+.enquiry { max-width: 640px; margin: 0 auto; }
+.enquiry-form { text-align: left; }
+.enquiry-form fieldset {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 22px 24px;
+  margin: 0 0 44px;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+@media (min-width: 640px) { .enquiry-form fieldset { grid-template-columns: 1fr 1fr; } }
+.enquiry-form legend {
+  grid-column: 1 / -1;
+  margin-bottom: 22px;
+  padding: 0 0 10px 0.3em;
+  width: 100%;
+  font-size: 0.6875rem;
+  color: var(--fg);
+  border-bottom: 1px solid rgba(185, 179, 177, 0.18);
+}
+.field--full { grid-column: 1 / -1; }
+.field--pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.enquiry-form label {
+  display: block;
+  margin-bottom: 8px;
+  padding-left: 0.3em;
+  font-size: 0.625rem;
+  color: var(--fg-dim);
+}
+.enquiry-form .opt { opacity: 0.7; }
+.enquiry-form input,
+.enquiry-form select,
+.enquiry-form textarea {
+  width: 100%;
+  padding: 12px 0.3em;
+  font: 300 1rem/1.5 var(--font-body);
+  letter-spacing: 0.04em;
+  text-transform: none;
+  color: var(--fg);
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid rgba(185, 179, 177, 0.35);
+  border-radius: 0;
+  color-scheme: dark;
+  transition: border-color 300ms var(--ease);
+}
+.enquiry-form select { appearance: none; background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23b9b3b1'/%3E%3C/svg%3E") no-repeat right 0.3em center; }
+.enquiry-form select option { background: var(--bg); color: var(--fg); }
+.enquiry-form textarea { resize: vertical; min-height: 120px; }
+.enquiry-form input:focus,
+.enquiry-form select:focus,
+.enquiry-form textarea:focus { outline: none; border-bottom-color: var(--fg); }
+.enquiry-form.was-validated :is(input, select, textarea):invalid { border-bottom-color: #c9786a; }
+.enquiry-form .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.form-small { padding-left: 0.3em; font-size: 0.625rem; color: var(--fg-dim); text-align: center; }
+.form-submit {
+  display: block;
+  margin: 28px auto 0;
+  min-height: 48px;
+  padding: 14px 34px 14px calc(34px + 0.3em);
+  font: 400 0.6875rem/1 var(--font-body);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--fg);
+  background: none;
+  border: 1px solid var(--line);
+  cursor: pointer;
+  transition: background 300ms var(--ease), color 300ms var(--ease);
+}
+.form-submit:hover, .form-submit:focus-visible { background: var(--fg); color: var(--bg); }
+.form-submit:disabled { opacity: 0.5; cursor: progress; }
+.form-status { min-height: 2em; margin-top: 20px; padding-left: 0.3em; font-size: 0.6875rem; text-align: center; color: var(--fg); }
+.form-status.is-error { color: #d08a7c; }
+.form-alt { margin-top: 36px; padding-left: 0.3em; font-size: 0.625rem; color: var(--fg-dim); text-align: center; line-height: 2.4; }
+.form-alt a { color: var(--fg); padding: 12px 0; }
+@media (max-width: 767px) {
+  .enquiry-form label, .form-small, .form-alt, .room-photo figcaption { font-size: 0.75rem; }
+}
+.teaser-link { margin-top: 28px; }

@@ -32,6 +32,7 @@ const nav: [string, string, string?][] = [
   ['/#about', 'About'],
   ...offerings.map((o) => [`/${o.slug}/`, o.name, o.slug] as [string, string, string]),
   [home ? '#coffee-menu' : '/coffee/#menu', 'Menu'],
+  ['/mess-room/', 'Hire the Mess Room', 'mess-room'],
   ['#opening-times', 'Opening Times'],
   ['#visit', 'Visit'],
 ];
