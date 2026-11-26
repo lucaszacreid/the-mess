@@ -11,7 +11,7 @@ const url = site + path;
 const title = 'Hire the Mess Room, Glasgow West End | THE MESS';
 const description =
   "The Mess Room at THE MESS, 37 Otago Street in Glasgow's West End, is available to hire. Send us your date, time and what you have in mind.";
-const { email, phone, phoneHref, enquiryKey } = business;
+const { email, phone, phoneHref, enquiryEndpoint } = business;
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -91,10 +91,8 @@ const pad = (n: number) => String(n).padStart(2, '0');
   <section class="section" id="enquire" aria-labelledby="enquire-title">
     <div class="reveal enquiry">
       <h2 class="eyebrow" id="enquire-title">Enquire</h2>
-      <form class="enquiry-form" id="enquiry-form" data-key={enquiryKey} data-email={email} novalidate>
-        <input type="hidden" name="subject" value="Mess Room hire enquiry" />
-        <input type="hidden" name="from_name" value="THE MESS website" />
-        <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+      <form class="enquiry-form" id="enquiry-form" data-endpoint={enquiryEndpoint} data-email={email} novalidate>
+        <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
 
         <fieldset>
           <legend>Your details</legend>
@@ -166,7 +164,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
     const form = document.getElementById('enquiry-form') as HTMLFormElement;
     const status = document.getElementById('form-status') as HTMLElement;
     const btn = form.querySelector<HTMLButtonElement>('.form-submit')!;
-    const key = form.dataset.key ?? '';
+    const endpoint = form.dataset.endpoint ?? '';
     const inbox = form.dataset.email ?? '';
 
     // No past dates
@@ -178,6 +176,8 @@ const pad = (n: number) => String(n).padStart(2, '0');
       status.textContent = msg;
       status.classList.toggle('is-error', !ok);
     };
+    const pretty = (d: string) =>
+      d ? new Date(`${d}T12:00`).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) : '';
 
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -189,44 +189,46 @@ const pad = (n: number) => String(n).padStart(2, '0');
         return;
       }
       const data = new FormData(form);
-      if (data.get('botcheck')) return;
+      if (data.get('_honey')) return; // filled in by a bot
       const v = (k: string) => String(data.get(k) ?? '').trim();
-      const when = `${v('date')}, ${v('start_time')}${v('end_time') ? `–${v('end_time')}` : ''}`;
+      const time = `${v('start_time')}${v('end_time') ? ` – ${v('end_time')}` : ''}`;
 
-      if (key) {
-        data.set('access_key', key);
-        data.set('subject', `Mess Room hire enquiry: ${when}`);
-        data.set('replyto', v('email'));
-        btn.disabled = true;
-        say('Sending…');
-        try {
-          const res = await fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { Accept: 'application/json' }, body: data });
-          const json = await res.json();
-          if (!res.ok || !json.success) throw new Error(json.message || 'Failed');
-          form.reset();
-          form.classList.remove('was-validated');
-          say("Thank you. Your enquiry has been sent and we'll be in touch soon.");
-        } catch {
-          say(`Sorry, that didn't send. Please email ${inbox} instead.`, false);
-        } finally {
-          btn.disabled = false;
-        }
-        return;
+      // The email arrives as a table with these rows, in this order
+      const enquiry: Record<string, string> = {
+        Name: v('name'),
+        Email: v('email'),
+        Phone: v('phone') || '—',
+        Date: pretty(v('date')),
+        Time: time,
+        'Number of people': v('guests') || '—',
+        'Type of booking': v('use'),
+        Details: v('details'),
+      };
+
+      btn.disabled = true;
+      say('Sending…');
+      try {
+        const res = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({
+            _subject: `Mess Room hire enquiry: ${pretty(v('date'))}, ${time}`,
+            _template: 'table',
+            _captcha: 'false',
+            _replyto: v('email'),
+            ...enquiry,
+          }),
+        });
+        const json = await res.json().catch(() => ({}));
+        if (!res.ok || String(json.success) !== 'true') throw new Error(json.message || 'Not sent');
+        form.reset();
+        form.classList.remove('was-validated');
+        say("Thank you. Your enquiry has been sent and we'll be in touch soon.");
+      } catch {
+        say(`Sorry, that didn't send. Please email ${inbox} or call us instead.`, false);
+      } finally {
+        btn.disabled = false;
       }
-
-      // No form service yet: open the visitor's email app with the enquiry written out.
-      const lines = [
-        `Name: ${v('name')}`,
-        `Email: ${v('email')}`,
-        v('phone') ? `Phone: ${v('phone')}` : '',
-        `Date and time: ${when}`,
-        v('guests') ? `Number of people: ${v('guests')}` : '',
-        `Type of booking: ${v('use')}`,
-      ].filter(Boolean);
-      const body = `${lines.join('\n')}\n\n${v('details')}`;
-      const href = `mailto:${inbox}?subject=${encodeURIComponent(`Mess Room hire enquiry: ${when}`)}&body=${encodeURIComponent(body)}`;
-      say('Your email app should open with your enquiry ready to send.');
-      window.location.href = href;
     });
   </script>
   <script>

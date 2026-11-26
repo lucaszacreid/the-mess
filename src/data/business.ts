@@ -39,11 +39,11 @@ export const business = {
   /** Google Search Console HTML-tag verification (the content="…" value only). */
   googleVerification: 'rm4fy8an2zqR8xhOERDkUl3txCi_ZLr46M2DIVB15N4',
   /**
-   * Mess Room enquiry form delivery. With a Web3Forms access key (free, created at
-   * web3forms.com with the inbox below), enquiries are emailed straight to that inbox.
-   * Left empty, the form opens the visitor's email app with the enquiry filled in.
+   * Mess Room enquiry form delivery: FormSubmit (formsubmit.co) emails each enquiry to the
+   * inbox in the URL as a formatted table. No account needed; the inbox must click
+   * "Activate" in FormSubmit's one-off confirmation email after the first enquiry.
    */
-  enquiryKey: '',
+  enquiryEndpoint: 'https://formsubmit.co/ajax/hello@themessconcept.co.uk',
   /** Bing Webmaster Tools meta-tag verification (msvalidate.01 content value). */
   bingVerification: 'BA6F73957295CE6C469700500FC25C8C',
 } as const;
