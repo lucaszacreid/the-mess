@@ -37,7 +37,8 @@ const jsonLd = {
     },
   ],
 };
-const tiles = messRoom.photos.length ? messRoom.photos : Array.from({ length: messRoom.placeholders }, () => null);
+const photos = messRoom.photos;
+const pad = (n: number) => String(n).padStart(2, '0');
 ---
 <Base title={title} description={description} path={path} jsonLd={jsonLd} current="mess-room">
   <section class="page-hero" id="top" aria-labelledby="page-title">
@@ -50,17 +51,36 @@ const tiles = messRoom.photos.length ? messRoom.photos : Array.from({ length: me
   <section class="section" aria-labelledby="room-title">
     <div class="reveal">
       <h2 class="eyebrow" id="room-title">The Space</h2>
-      <div class="room-gallery">
-        {tiles.map((p, i) =>
-          p ? (
-            <figure class="room-photo"><img src={p.src} alt={p.alt} loading="lazy" decoding="async" /></figure>
-          ) : (
-            <figure class="room-photo is-placeholder" aria-label="Photo coming soon">
-              <svg viewBox="0 0 48 36" aria-hidden="true"><rect x="1" y="1" width="46" height="34" /><path d="M1 28 15 16l10 9 7-6 15 12" /><circle cx="35" cy="10" r="3.5" /></svg>
-              <figcaption>Photo to come</figcaption>
+      <div class="room-slider" data-slider>
+        <div class="slider-track" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Photos of the Mess Room">
+          {photos.map((p, i) => (
+            <figure class:list={['slide', { 'is-active': i === 0 }]} aria-roledescription="slide" aria-label={`${i + 1} of ${photos.length}`}>
+              <picture>
+                <source type="image/webp" srcset={`/mess-room/${p.name}-800.webp 800w, /mess-room/${p.name}-1400.webp 1400w`} sizes="(min-width: 768px) 440px, 78vw" />
+                <img
+                  src={`/mess-room/${p.name}-800.jpg`}
+                  srcset={`/mess-room/${p.name}-800.jpg 800w, /mess-room/${p.name}-1400.jpg 1400w`}
+                  sizes="(min-width: 768px) 440px, 78vw"
+                  width={messRoom.width}
+                  height={messRoom.height}
+                  alt={p.alt}
+                  loading={i < 2 ? 'eager' : 'lazy'}
+                  decoding="async"
+                />
+              </picture>
             </figure>
-          ),
-        )}
+          ))}
+        </div>
+        <div class="slider-ui">
+          <button class="slider-btn" type="button" data-prev aria-label="Previous photo">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" /></svg>
+          </button>
+          <p class="slider-count" aria-live="polite"><span data-current>01</span> / {pad(photos.length)}</p>
+          <button class="slider-btn" type="button" data-next aria-label="Next photo">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5" /></svg>
+          </button>
+        </div>
+        <div class="slider-progress" aria-hidden="true"><span></span></div>
       </div>
       <p class="lede room-lede">
         The Mess Room is available to hire. Tell us the date, the time and what you have in mind, and we'll get back to you.
@@ -207,6 +227,78 @@ const tiles = messRoom.photos.length ? messRoom.photos : Array.from({ length: me
       const href = `mailto:${inbox}?subject=${encodeURIComponent(`Mess Room hire enquiry: ${when}`)}&body=${encodeURIComponent(body)}`;
       say('Your email app should open with your enquiry ready to send.');
       window.location.href = href;
+    });
+  </script>
+  <script>
+    // Photo slider: native swipe/scroll with snapping, arrows, keys, and a slow autoplay
+    // that pauses on hover or touch and is off for reduced motion.
+    document.querySelectorAll<HTMLElement>('[data-slider]').forEach((root) => {
+      const track = root.querySelector<HTMLElement>('.slider-track')!;
+      const slides = Array.from(root.querySelectorAll<HTMLElement>('.slide'));
+      const current = root.querySelector<HTMLElement>('[data-current]')!;
+      const bar = root.querySelector<HTMLElement>('.slider-progress span')!;
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const DELAY = 5500;
+      let index = 0;
+      let timer = 0;
+      let hold = false;
+
+      const centreOf = (s: HTMLElement) => s.offsetLeft - (track.clientWidth - s.clientWidth) / 2;
+      const go = (i: number) => {
+        index = (i + slides.length) % slides.length;
+        track.scrollTo({ left: centreOf(slides[index]), behavior: reduced ? 'auto' : 'smooth' });
+        mark(index);
+      };
+      const mark = (i: number) => {
+        slides.forEach((s, j) => s.classList.toggle('is-active', j === i));
+        current.textContent = String(i + 1).padStart(2, '0');
+      };
+      const restart = () => {
+        window.clearTimeout(timer);
+        bar.style.animation = 'none';
+        void bar.offsetWidth;
+        if (reduced || hold) return;
+        bar.style.animation = `slider-progress ${DELAY}ms linear forwards`;
+        timer = window.setTimeout(() => {
+          go(index + 1);
+          restart();
+        }, DELAY);
+      };
+
+      // Work out which slide is centred after any swipe or scroll
+      let settle = 0;
+      track.addEventListener('scroll', () => {
+        window.clearTimeout(settle);
+        settle = window.setTimeout(() => {
+          const mid = track.scrollLeft + track.clientWidth / 2;
+          let best = 0;
+          slides.forEach((s, j) => {
+            const d = Math.abs(s.offsetLeft + s.clientWidth / 2 - mid);
+            if (d < Math.abs(slides[best].offsetLeft + slides[best].clientWidth / 2 - mid)) best = j;
+          });
+          if (best !== index) { index = best; mark(best); restart(); }
+        }, 90);
+      }, { passive: true });
+
+      root.querySelector('[data-prev]')!.addEventListener('click', () => { go(index - 1); restart(); });
+      root.querySelector('[data-next]')!.addEventListener('click', () => { go(index + 1); restart(); });
+      track.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') { e.preventDefault(); go(index + 1); restart(); }
+        if (e.key === 'ArrowLeft') { e.preventDefault(); go(index - 1); restart(); }
+      });
+      const pause = () => { hold = true; restart(); };
+      const resume = () => { hold = false; restart(); };
+      root.addEventListener('mouseenter', pause);
+      root.addEventListener('mouseleave', resume);
+      root.addEventListener('focusin', pause);
+      root.addEventListener('focusout', resume);
+      track.addEventListener('touchstart', pause, { passive: true });
+      track.addEventListener('touchend', resume, { passive: true });
+
+      // Start when it scrolls into view; stop when the tab is hidden
+      new IntersectionObserver(([e]) => { hold = !e.isIntersecting; restart(); }, { threshold: 0.15 }).observe(root);
+      document.addEventListener('visibilitychange', () => { hold = document.hidden; restart(); });
+      track.scrollLeft = centreOf(slides[0]);
     });
   </script>
 </Base>

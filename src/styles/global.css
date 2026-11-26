@@ -810,3 +810,66 @@ main [id] { scroll-margin-top: calc(var(--header-h) + 24px); }
   .enquiry-form label, .form-small, .form-alt, .room-photo figcaption { font-size: 0.75rem; }
 }
 .teaser-link { margin-top: 28px; }
+
+/* Mess Room photo slider */
+.room-slider {
+  --slide-w: min(78vw, 440px);
+  margin: 0 calc(-1 * var(--gutter)) 56px;
+}
+.slider-track {
+  position: relative; /* slides measure offsetLeft from the track */
+  display: flex;
+  gap: clamp(12px, 2vw, 28px);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+  padding: 8px calc((100% - var(--slide-w)) / 2);
+}
+.slider-track::-webkit-scrollbar { display: none; }
+.slider-track:focus-visible { outline-offset: -1px; }
+.slide {
+  flex: 0 0 var(--slide-w);
+  aspect-ratio: 3 / 4;
+  margin: 0;
+  overflow: hidden;
+  scroll-snap-align: center;
+  opacity: 0.32;
+  transform: scale(0.9);
+  transition: opacity 1100ms var(--ease), transform 1100ms var(--ease);
+}
+.slide.is-active { opacity: 1; transform: none; }
+.slide img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.08);
+  transition: transform 7s var(--ease);
+}
+.slide.is-active img { transform: scale(1); }
+.slider-ui { display: flex; align-items: center; justify-content: center; gap: 28px; margin-top: 28px; }
+.slider-btn {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  color: var(--fg);
+  background: none;
+  border: 1px solid rgba(185, 179, 177, 0.3);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: border-color 300ms var(--ease), background 300ms var(--ease), color 300ms var(--ease);
+}
+.slider-btn:hover, .slider-btn:focus-visible { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+.slider-btn svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.2; }
+.slider-count { min-width: 6.5em; padding-left: 0.3em; font-size: 0.6875rem; font-variant-numeric: tabular-nums; text-align: center; }
+.slider-progress { width: min(220px, 50%); height: 1px; margin: 22px auto 0; overflow: hidden; background: rgba(185, 179, 177, 0.18); }
+.slider-progress span { display: block; height: 100%; background: var(--fg); transform: scaleX(0); transform-origin: left; }
+@keyframes slider-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@media (prefers-reduced-motion: reduce) {
+  .slide, .slide img { transition: none; }
+  .slider-progress { display: none; }
+}
+@media (max-width: 767px) { .slider-count { font-size: 0.75rem; } }
