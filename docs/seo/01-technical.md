@@ -41,6 +41,8 @@ Core Web Vitals targets (LCP < 2.5 s, INP < 200 ms, CLS < 0.1) are all met with 
 - **Accessibility:** one H1, logical H2/H3 order, `lang="en-GB"`, skip link, labelled menu button with `aria-expanded` and focus trap. Lighthouse Accessibility is 100.
 - **Cookie consent:** there's no analytics or marketing tags yet, so no banner is needed. One becomes necessary when GA4 is added in Phase 8, with Consent Mode v2.
 
+**Update 28 Nov 2026:** `the-mess-six.vercel.app` now 308-redirects to `https://www.themessconcept.co.uk/` (domain redirect set in Vercel).
+
 ## AI crawler policy
 
 `robots.txt` allows every crawler, including Googlebot, Google-Extended, GPTBot, ClaudeBot, PerplexityBot and Bingbot. This is deliberate, so AI assistants and AI Overviews can read and cite The Mess. To opt out of AI training later while staying in search, add for example:
@@ -58,7 +60,6 @@ Cloudflare can block verified AI bots by IP even when robots.txt allows them, so
 
 | Item | Why |
 |---|---|
-| Redirect `the-mess-six.vercel.app` to the www domain | A production domain setting in Vercel (Project → Settings → Domains → redirect). The canonical tag already covers it for Google |
 | HSTS `includeSubDomains; preload` | A Cloudflare SSL/TLS setting that affects every subdomain, including email-related ones. Decide deliberately |
 | Turn off Cloudflare Email Obfuscation site-wide | Optional now that the code opts out. Cloudflare → Scrape Shield |
 | Image pipeline (AVIF/WebP, `srcset`, `fetchpriority`) | There are no photos yet. `astro:assets` `<Picture>` will be set up when real photos arrive in Phase 3 |

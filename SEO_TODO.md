@@ -81,7 +81,7 @@ Priority: **High** blocks the main pages (Phases 2–4). **Med** improves rankin
 | ✅ Verified in Search Console (17 Nov 2026). Keep the tag in `business.ts`. Submit the sitemap if not done. ~~Verify the domain in **Google Search Console** (a DNS TXT record in Cloudflare is easiest, or send the HTML tag code for `googleVerification`) and submit `https://www.themessconcept.co.uk/sitemap.xml`~~ | You | High |
 | Verify in **Bing Webmaster Tools** (can import from Search Console) and submit the sitemap | You | Med |
 | Create a **GA4** property and send the measurement ID (`G-…`) so analytics and consent mode can be added | You | Med |
-| In **Vercel**, redirect `the-mess-six.vercel.app` to `www.themessconcept.co.uk` (Project → Settings → Domains), or OK Claude to do it via the CLI | You / Claude | Med |
+| ✅ ~~In **Vercel**, redirect `the-mess-six.vercel.app` to `www.themessconcept.co.uk`~~ Done 28 Nov 2026: 308 redirect set on the domain in Vercel | Claude | Med |
 | In **Cloudflare**, check Security → Bots / AI Crawl Control isn't blocking Googlebot, Google-Extended, GPTBot, ClaudeBot or PerplexityBot (you want AI assistants to cite you) | You | Med |
 | Optional: turn on HSTS `includeSubDomains` + `preload` in Cloudflare SSL/TLS → Edge Certificates | You | Low |
 | Optional: turn off Cloudflare **Scrape Shield → Email Address Obfuscation** (the site already opts out in code, since it was hiding the email from Google) | You | Low |
