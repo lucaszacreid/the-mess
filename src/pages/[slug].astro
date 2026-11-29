@@ -57,6 +57,68 @@ const jsonLd = {
     </div>
   </section>
 
+  {!!o.about?.length && (
+    <section class="section" aria-label={`More about ${o.name}`}>
+      <div class="reveal page-about">
+        {o.about.map((p) => <p class="lede">{p}</p>)}
+      </div>
+    </section>
+  )}
+
+  {!!o.items?.length && (
+    <section class="section" aria-labelledby="items-title">
+      <div class="reveal price-list">
+        <h2 class="eyebrow" id="items-title">{o.itemsTitle ?? 'What we offer'}</h2>
+        <dl>
+          {o.items.map((i) => (
+            <div>
+              <dt>
+                <span class="item-name">{i.name}</span>
+                {i.duration && <span class="item-meta">{i.duration}</span>}
+                {i.desc && <span class="item-desc">{i.desc}</span>}
+              </dt>
+              {i.price !== undefined && (
+                <dd>{typeof i.price === 'number' ? <data value={i.price.toFixed(2)}>£{i.price % 1 ? i.price.toFixed(2) : i.price}</data> : i.price}</dd>
+              )}
+            </div>
+          ))}
+        </dl>
+        {o.booking && <a class="text-link booking-link" href={o.booking.url} target="_blank" rel="noopener noreferrer">{o.booking.label}<span class="sr-only"> (opens in a new tab)</span></a>}
+      </div>
+    </section>
+  )}
+
+  {!!o.timetable?.length && (
+    <section class="section" id="timetable" aria-labelledby="tt-title">
+      <div class="reveal times timetable">
+        <h2 class="eyebrow" id="tt-title">Timetable</h2>
+        <dl>
+          {o.timetable.map((t) => (
+            <div>
+              <dt>{t.day}</dt>
+              <dd>{t.time} · {t.name}{t.length && ` · ${t.length}`}</dd>
+            </div>
+          ))}
+        </dl>
+        {o.booking && !o.items?.length && <a class="text-link booking-link" href={o.booking.url} target="_blank" rel="noopener noreferrer">{o.booking.label}</a>}
+      </div>
+    </section>
+  )}
+
+  {!!o.faqs?.length && (
+    <section class="section" aria-labelledby="faq-title">
+      <div class="reveal faqs">
+        <h2 class="eyebrow" id="faq-title">Questions</h2>
+        {o.faqs.map((f) => (
+          <details>
+            <summary>{f.q}</summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+  )}
+
   {o.slug === 'coffee' && <MenuBoard id="menu" />}
 
   <section class="section explore" aria-labelledby="explore-title">

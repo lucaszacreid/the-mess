@@ -32,6 +32,13 @@ export const departmentLd = (site: string, o: Offering) => ({
   openingHoursSpecification: hours,
   url: `${site}/${o.slug}/`,
   parentOrganization: { '@id': ids(site).business },
+  ...(o.items?.length && {
+    makesOffer: o.items.map((i) => ({
+      '@type': 'Offer',
+      itemOffered: { '@type': 'Service', name: i.name, ...(i.desc && { description: i.desc }) },
+      ...(typeof i.price === 'number' && { price: i.price.toFixed(2), priceCurrency: 'GBP' }),
+    })),
+  }),
 });
 
 export const menuLd = (site: string) => ({

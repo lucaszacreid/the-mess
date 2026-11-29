@@ -14,6 +14,20 @@ export interface Offering {
   description: string; // meta description
   schemaType?: string; // schema.org type for the department (coffee is the business itself)
   schemaDesc: string;
+  // Filled in as details are confirmed; each block only shows on the page once it has content.
+  about?: string[];                 // extra paragraphs
+  itemsTitle?: string;              // e.g. 'Classes', 'Sessions', 'Services'
+  items?: OfferingItem[];
+  timetable?: { day: string; time: string; name: string; length?: string }[];
+  booking?: { url: string; label: string };
+  faqs?: { q: string; a: string }[];
+}
+
+export interface OfferingItem {
+  name: string;
+  desc?: string;
+  duration?: string; // e.g. '50 min'
+  price?: number | string; // number = GBP; string for 'Enquire', 'From £x'
 }
 
 export const offerings: Offering[] = [

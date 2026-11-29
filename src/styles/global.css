@@ -873,3 +873,35 @@ main [id] { scroll-margin-top: calc(var(--header-h) + 24px); }
   .slider-progress { display: none; }
 }
 @media (max-width: 767px) { .slider-count { font-size: 0.75rem; } }
+
+/* ---------- Offering page detail blocks (filled from src/data/offerings.ts) ---------- */
+.page-about { max-width: 36em; margin: 0 auto; display: grid; gap: 28px; }
+.price-list { max-width: 640px; margin: 0 auto; }
+.price-list dl { margin: 0 0 32px; text-align: left; }
+.price-list dl div {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 24px;
+  padding: 18px 0; border-bottom: 1px solid rgba(185, 179, 177, 0.1);
+}
+.price-list dt { display: grid; gap: 6px; padding-left: 0.3em; }
+.price-list .item-name { font-size: 0.75rem; color: var(--fg); }
+.price-list .item-meta, .price-list .item-desc { font-size: 0.625rem; color: var(--fg-dim); line-height: 2; }
+.price-list .item-desc { text-transform: none; letter-spacing: 0.06em; font-size: 0.8125rem; }
+.price-list dd { white-space: nowrap; font-size: 0.75rem; letter-spacing: 0.15em; font-variant-numeric: tabular-nums; }
+.booking-link { margin-top: 8px; }
+.timetable dd { text-align: right; }
+.faqs { max-width: 640px; margin: 0 auto; text-align: left; }
+.faqs details { border-bottom: 1px solid rgba(185, 179, 177, 0.12); }
+.faqs summary {
+  cursor: pointer; list-style: none; padding: 20px 2em 20px 0.3em; position: relative;
+  font-size: 0.75rem; color: var(--fg);
+}
+.faqs summary::-webkit-details-marker { display: none; }
+.faqs summary::after { content: '+'; position: absolute; right: 0.3em; top: 18px; color: var(--fg-dim); transition: transform 300ms var(--ease); }
+.faqs details[open] summary::after { transform: rotate(45deg); }
+.faqs details p {
+  padding: 0 0.3em 22px; color: var(--fg-dim); font-size: 0.8125rem; line-height: 1.9;
+  text-transform: none; letter-spacing: 0.04em;
+}
+@media (max-width: 767px) {
+  .price-list .item-meta, .price-list .item-name, .price-list dd, .faqs summary { font-size: 0.75rem; }
+}
