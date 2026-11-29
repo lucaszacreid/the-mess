@@ -18,7 +18,7 @@ Why it matters: 92% of profile views come from Google Maps on phones, and fewer 
 
 ## 2. Description (Edit profile → About → Description, max 750 characters)
 
-> The Mess Concept is a concept store at 37 Otago Street in Glasgow's West End, a short walk from Kelvinbridge Subway. We bring together speciality coffee and artisan pastries, reformer Pilates, calm wellbeing sessions including Reiki, and furniture, objects and homeware sourced from around the world in limited quantities, with interior design services available. The Mess Room is also available to hire. Open every day, 8am–6pm.
+> The Mess Concept is a concept store at 37 Otago Street in Glasgow's West End, a short walk from Kelvinbridge Subway. We bring together speciality coffee and artisan pastries, reformer Pilates, calm wellbeing sessions including Reiki, one-off homeware pieces sourced from around the world, including a collection of Taschen books to browse and buy in store, with interior design services available. The Mess Room, the Wellness Room and the café in the evenings are available to hire for any event. Wi-Fi throughout, dogs welcome, card and cash accepted. Open every day, 8am–6pm.
 
 ## 3. Website and links (Edit profile → Contact)
 
@@ -31,13 +31,16 @@ Why it matters: 92% of profile views come from Google Maps on phones, and fewer 
 
 | Category | Service | Description | Price |
 |---|---|---|---|
-| Coffee shop | Speciality coffee | Espresso, long blacks, milk drinks, matcha and chai. | See menu |
+| Coffee shop | Speciality coffee | Espresso, long blacks, milk drinks, matcha and chai. Oat, almond, soy and skinny milk available. | See menu |
 | Coffee shop | Artisan pastries | Pastries served alongside our coffee. | [needs your info] |
 | Pilates studio | Reformer Pilates class | Reformer Pilates classes, guided with care. | [needs your info] |
-| Reiki therapist | Reiki session | A calm, quiet session to relax and unwind. Not a substitute for medical advice or treatment. | [needs your info] |
-| Home goods store | Curated homeware | Furniture, objects and homeware sourced from around the world, in limited quantities. | — |
+| Reiki therapist | Reiki session | A calm, quiet session with our resident Reiki practitioner in the Wellness Room, to relax and unwind. Not a substitute for medical advice or treatment. | [needs your info] |
+| Home goods store | One-off homeware | One-off pieces sourced from around the world. In store only. | — |
+| Home goods store | Taschen books | A collection of Taschen books to choose from and buy. In store only. | — |
 | Interior designer | Interior design services | [needs your info: what's included] | Enquire |
-| Event venue | Mess Room hire | A panelled room with a stone fireplace, chandelier and stained-glass windows, available to hire. Enquire at themessconcept.co.uk/mess-room/ | Enquire |
+| Event venue | Mess Room hire | A panelled room with a stone fireplace, chandelier and stained-glass windows, available for any event. Enquire at themessconcept.co.uk/mess-room/ | Enquire |
+| Event venue | Wellness Room hire | A calm, quiet room, available to hire. Enquire at themessconcept.co.uk/mess-room/ | Enquire |
+| Event venue | Evening café hire | The main café space, available to hire in the evenings. Enquire at themessconcept.co.uk/mess-room/ | Enquire |
 
 Wellness wording must stay within `docs/seo/06-compliance.md`: relaxation only, no treatment or health claims.
 
@@ -82,6 +85,10 @@ Enter each section and item exactly as on the board:
 
 Add pastries and food here too once you send them.
 
+## 5b. Attributes (Edit profile → More)
+
+Tick: **Wi-Fi**, **Dogs allowed**, **Accepts cash**, **Debit cards**, **Credit cards**. Add any others only if true (e.g. NFC/contactless, wheelchair-accessible entrance, toilets).
+
 ## 6. Photos (Edit profile → Photos)
 
 Ready to upload in `brand-assets/google/photos/` (camera and location data removed):
@@ -103,12 +110,13 @@ Still to take (aim for 30+ in total, then 3–5 a week): the **shopfront with si
 - **Mess Room hire**: photo `mess-room-chandelier-fireplace.jpg`, category "Room hire", price "Enquire", button **Learn more** → `https://www.themessconcept.co.uk/mess-room/`
 - 4–6 standout **interiors pieces** with a photo and price. [needs your info]
 
-## 8. First four posts (Add update; one a week, each with a photo)
+## 8. First posts (Add update; one a week, each with a photo)
 
 1. **The Mess Room is available to hire.** Panelled walls, a stone fireplace and stained-glass windows, at 37 Otago Street. Tell us your date and what you have in mind. Button: *Learn more* → `/mess-room/`. Photo: chandelier and fireplace.
 2. **Our menu.** Speciality coffee, matcha, chai and iced drinks, served alongside artisan pastries. Button: *See menu* → `/coffee/#menu`. Photo: a drink at the counter.
 3. **Reformer Pilates on Otago Street.** Reformer Pilates classes, guided with care. Button: *Book* → [booking link]. Photo: the studio.
-4. **Open every day, 8am–6pm.** Find us at 37 Otago Street, a short walk from Kelvinbridge Subway. Button: *Get directions*. Photo: the shopfront.
+4. **One-off pieces and Taschen books.** Homeware sourced from around the world, one of a kind, plus a collection of Taschen books to browse and buy. In store only. Button: *Learn more* → `/interiors/`. Photo: a piece or the book shelf.
+5. **Open every day, 8am–6pm.** Find us at 37 Otago Street, a short walk from Kelvinbridge Subway. Button: *Get directions*. Photo: the shopfront.
 
 ## 9. Reviews
 

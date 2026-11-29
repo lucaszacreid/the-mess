@@ -54,6 +54,7 @@ const jsonLd = {
     <div class="reveal">
       <p class="lede">{o.copy}</p>
       {o.note && <p class="page-note">{o.note}</p>}
+      {o.cta && <a class="text-link teaser-link" href={o.cta.href}>{o.cta.label}</a>}
     </div>
   </section>
 

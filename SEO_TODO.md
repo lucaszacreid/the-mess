@@ -22,7 +22,7 @@ Priority: **High** blocks the main pages (Phases 2–4). **Med** improves rankin
 |---|---|---|---|
 | `{{MENU}}` | ✅ **Drinks added** (from the menu board, in `src/data/menu.ts`). Still needed: pastries and food with prices | You | Med |
 | `{{ROASTER}}` | Coffee roaster and bean origins, plus any signature drinks | You | Med |
-| `{{DIETARY}}` | Oat/plant milks, vegan, gluten-free options (only what's true) | You | Med |
+| `{{DIETARY}}` | ✅ Oat, almond, soy and skinny milk (on the menu and Coffee page). Still open: vegan / gluten-free food | You | Med |
 | `{{BAKER}}` | Who supplies the pastries (name, or keep it as "artisan") | You | Low |
 | `{{CAFE_HOURS}}` | Confirm café hours are Mon–Sun 08.00–18.00, plus any holiday hours | You | High |
 
@@ -43,10 +43,10 @@ Priority: **High** blocks the main pages (Phases 2–4). **Med** improves rankin
 
 | Placeholder | What's needed | Owner | Priority |
 |---|---|---|---|
-| `{{THERAPIES}}` | Every therapy offered (Reiki, plus any others) | You | High |
+| `{{THERAPIES}}` | ✅ Reiki, with a resident practitioner in the Wellness Room (also available to hire) | You | High |
 | `{{THERAPY_PRICES}}` | Price and length of each session | You | High |
 | `{{THERAPY_BOOKING_URL}}` | How to book (link, phone, Fresha, Treatwell…) | You | High |
-| `{{PRACTITIONERS}}` | Who delivers each therapy | You | Med |
+| `{{PRACTITIONERS}}` | Resident Reiki practitioner (name and bio optional, with her OK) | You | Med |
 
 ## Interiors
 
@@ -54,7 +54,7 @@ Priority: **High** blocks the main pages (Phases 2–4). **Med** improves rankin
 |---|---|---|---|
 | `{{INTERIORS_PAGES}}` | Should interiors (homeware + interior design) get its own section? The SEO brief left it out | You | High |
 | `{{DESIGN_SERVICE}}` | What the interior design service includes and how people enquire | You | Med |
-| `{{SHOP_ONLINE}}` | Any online shop, or in-store only? | You | Low |
+| `{{SHOP_ONLINE}}` | ✅ In store only; one-off pieces from around the world plus Taschen books | You | Low |
 
 ## Team (credibility pages)
 
@@ -68,10 +68,10 @@ Priority: **High** blocks the main pages (Phases 2–4). **Med** improves rankin
 | Placeholder | What's needed | Owner | Priority |
 |---|---|---|---|
 | `{{PHOTOS}}` | Real photos: shopfront with signage, counter, La Marzocco, coffee, pastries, interiors stock, studio, treatment room, team. 20–30 to start | You | High |
-| `{{AMENITIES}}` | Wi-Fi? Dog-friendly? Step-free access? Accessible toilet? Laptops welcome? Card-only? | You | Med |
+| `{{AMENITIES}}` | ✅ Wi-Fi throughout, dogs welcome, card and cash. Still open: step-free access, accessible toilet | You | Med |
 | `{{SOCIALS}}` | Facebook, TikTok, TripAdvisor, ClassPass/Fresha/Treatwell profile links | You | Med |
 | `{{VOUCHERS}}` | Do you sell gift vouchers (online or in store)? | You | Med |
-| `{{PRIVATE_HIRE}}` | Is the space available to hire? | You | Low |
+| `{{PRIVATE_HIRE}}` | ✅ Mess Room (any event), Wellness Room, café in the evenings: /mess-room/ with enquiry form. Still open: capacities, rates | You | Low |
 | `{{EVENTS}}` | Any workshops, sound baths, pop-ups or run clubs with dates | You | Low |
 
 ## Accounts and settings (off-site)

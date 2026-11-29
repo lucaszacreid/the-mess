@@ -65,6 +65,11 @@ const jsonLd = {
       servesCuisine: ['Coffee', 'Pastries'],
       hasMenu: { '@id': ids(site).menu },
       acceptsReservations: false,
+      paymentAccepted: 'Cash, Credit Card, Debit Card',
+      amenityFeature: [
+        { '@type': 'LocationFeatureSpecification', name: 'Wi-Fi', value: true },
+        { '@type': 'LocationFeatureSpecification', name: 'Dogs welcome', value: true },
+      ],
       keywords: 'coffee shop, speciality coffee, cafe, pastries, concept store, interiors, homeware, interior design, reformer pilates, wellbeing, reiki, West End, Glasgow',
       sameAs: [instagram, googleProfile].filter(Boolean),
       department: offerings.filter((o) => o.schemaType).map((o) => departmentLd(site, o)),
@@ -107,8 +112,8 @@ const jsonLd = {
 
       <section class="section" id="mess-room" aria-labelledby="room-teaser-title">
         <div class="reveal">
-          <h2 class="eyebrow" id="room-teaser-title">The Mess Room</h2>
-          <p class="lede">Available to hire. Tell us the date, the time and what you have in mind.</p>
+          <h2 class="eyebrow" id="room-teaser-title">Private Hire</h2>
+          <p class="lede">The Mess Room, the Wellness Room, and the café in the evenings, available for any event.</p>
           <a class="text-link teaser-link" href="/mess-room/">Enquire about hiring</a>
         </div>
       </section>

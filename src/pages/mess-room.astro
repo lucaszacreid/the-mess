@@ -1,5 +1,5 @@
 ---
-// /mess-room/: hire enquiries for the Mess Room.
+// /mess-room/: private hire enquiries (the Mess Room, the Wellness Room and the café in the evenings).
 import Base from '../layouts/Base.astro';
 import { business } from '../data/business';
 import { messRoom } from '../data/messRoom';
@@ -8,9 +8,9 @@ import { ids } from '../data/schema';
 const site = Astro.site?.toString().replace(/\/$/, '') ?? '';
 const path = '/mess-room/';
 const url = site + path;
-const title = 'Hire the Mess Room, Glasgow West End | THE MESS';
+const title = 'Private Hire: Mess Room, Wellness Room & Café, Glasgow | THE MESS';
 const description =
-  "The Mess Room at THE MESS, 37 Otago Street in Glasgow's West End, is available to hire. Send us your date, time and what you have in mind.";
+  "Hire the Mess Room, the Wellness Room or the café in the evenings at THE MESS, 37 Otago Street, Glasgow West End, for any event. Wi-Fi throughout.";
 const { email, phone, phoneHref, enquiryEndpoint } = business;
 
 const jsonLd = {
@@ -32,7 +32,7 @@ const jsonLd = {
       '@id': `${url}#breadcrumb`,
       itemListElement: [
         { '@type': 'ListItem', position: 1, name: business.brand, item: `${site}/` },
-        { '@type': 'ListItem', position: 2, name: 'The Mess Room', item: url },
+        { '@type': 'ListItem', position: 2, name: 'Private Hire', item: url },
       ],
     },
   ],
@@ -42,15 +42,15 @@ const pad = (n: number) => String(n).padStart(2, '0');
 ---
 <Base title={title} description={description} path={path} jsonLd={jsonLd} current="mess-room">
   <section class="page-hero" id="top" aria-labelledby="page-title">
-    <h1 class="page-title page-title--long" id="page-title">The Mess Room</h1>
+    <h1 class="page-title page-title--long" id="page-title">Private Hire</h1>
     <span class="divider" aria-hidden="true"></span>
-    <p class="page-sub">Available to hire</p>
+    <p class="page-sub">The Mess Room · The Wellness Room · The café, evenings</p>
     <p class="page-place">{business.street} · Glasgow West End</p>
   </section>
 
   <section class="section" aria-labelledby="room-title">
     <div class="reveal">
-      <h2 class="eyebrow" id="room-title">The Space</h2>
+      <h2 class="eyebrow" id="room-title">The Mess Room</h2>
       <div class="room-slider" data-slider>
         <div class="slider-track" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Photos of the Mess Room">
           {photos.map((p, i) => (
@@ -83,8 +83,27 @@ const pad = (n: number) => String(n).padStart(2, '0');
         <div class="slider-progress" aria-hidden="true"><span></span></div>
       </div>
       <p class="lede room-lede">
-        The Mess Room is available to hire. Tell us the date, the time and what you have in mind, and we'll get back to you.
+        Panelled walls, a carved stone fireplace, a crystal chandelier and stained-glass windows. Available for any event.
       </p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="spaces-title">
+    <div class="reveal spaces">
+      <h2 class="eyebrow" id="spaces-title">Also available</h2>
+      <div class="space-list">
+        <div class="space">
+          <h3>The Wellness Room</h3>
+          <p>A calm, quiet room, home to our Reiki sessions, also available to hire.</p>
+          <a class="text-link" href="?space=wellness-room#enquire">Enquire</a>
+        </div>
+        <div class="space">
+          <h3>The café, evenings</h3>
+          <p>Our main coffee space, available to hire in the evenings.</p>
+          <a class="text-link" href="?space=cafe-evening#enquire">Enquire</a>
+        </div>
+      </div>
+      <p class="space-note">Wi-Fi throughout · Dogs welcome · Card and cash accepted</p>
     </div>
   </section>
 
@@ -93,6 +112,18 @@ const pad = (n: number) => String(n).padStart(2, '0');
       <h2 class="eyebrow" id="enquire-title">Enquire</h2>
       <form class="enquiry-form" id="enquiry-form" data-endpoint={enquiryEndpoint} data-email={email} novalidate>
         <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+        <fieldset class="space-field">
+          <legend>Which space?</legend>
+          <div class="space-options field--full" role="radiogroup" aria-required="true">
+            {messRoom.spaces.map((sp, i) => (
+              <label class="space-option">
+                <input type="radio" name="space" value={sp.value} data-label={sp.label} required={i === 0} checked={i === 0} />
+                <span>{sp.label}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
 
         <fieldset>
           <legend>Your details</legend>
@@ -154,7 +185,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
 
       <p class="form-alt">
         Or contact us directly:
-        <Fragment set:html="<!--email_off-->" /><a href={`mailto:${email}?subject=Mess%20Room%20hire%20enquiry`}>{email}</a><Fragment set:html="<!--/email_off-->" />
+        <Fragment set:html="<!--email_off-->" /><a href={`mailto:${email}?subject=Private%20hire%20enquiry`}>{email}</a><Fragment set:html="<!--/email_off-->" />
         · <a href={`tel:${phoneHref}`}>{phone}</a>
       </p>
     </div>
@@ -176,6 +207,19 @@ const pad = (n: number) => String(n).padStart(2, '0');
       status.textContent = msg;
       status.classList.toggle('is-error', !ok);
     };
+    // Preselect the space from links like ?space=wellness-room
+    const pre = new URLSearchParams(location.search).get('space');
+    const preInput = pre ? form.querySelector<HTMLInputElement>(`input[name="space"][value="${CSS.escape(pre)}"]`) : null;
+    if (preInput) preInput.checked = true;
+    // Same-page links to a space: pick it and scroll to the form
+    document.querySelectorAll<HTMLAnchorElement>('a[href^="?space="]').forEach((a) =>
+      a.addEventListener('click', (e) => {
+        const val = new URL(a.href).searchParams.get('space');
+        const inp = val ? form.querySelector<HTMLInputElement>(`input[name="space"][value="${CSS.escape(val)}"]`) : null;
+        if (inp) { e.preventDefault(); inp.checked = true; history.replaceState(null, '', `?space=${val}#enquire`); document.getElementById('enquire')?.scrollIntoView({ behavior: 'smooth' }); inp.focus({ preventScroll: true }); }
+      }),
+    );
+
     const pretty = (d: string) =>
       d ? new Date(`${d}T12:00`).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) : '';
 
@@ -192,9 +236,11 @@ const pad = (n: number) => String(n).padStart(2, '0');
       if (data.get('_honey')) return; // filled in by a bot
       const v = (k: string) => String(data.get(k) ?? '').trim();
       const time = `${v('start_time')}${v('end_time') ? ` – ${v('end_time')}` : ''}`;
+      const space = form.querySelector<HTMLInputElement>('input[name="space"]:checked')?.dataset.label ?? '';
 
       // The email arrives as a table with these rows, in this order
       const enquiry: Record<string, string> = {
+        Space: space,
         Name: v('name'),
         Email: v('email'),
         Phone: v('phone') || '—',
@@ -212,7 +258,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
           method: 'POST',
           headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
           body: JSON.stringify({
-            _subject: `Mess Room hire enquiry: ${pretty(v('date'))}, ${time}`,
+            _subject: `Hire enquiry, ${space}: ${pretty(v('date'))}, ${time}`,
             _template: 'table',
             _captcha: 'false',
             _replyto: v('email'),
