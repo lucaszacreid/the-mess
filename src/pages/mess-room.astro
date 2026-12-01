@@ -46,6 +46,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
     <span class="divider" aria-hidden="true"></span>
     <p class="page-sub">The Mess Room · The café</p>
     <p class="page-place">{business.street} · Glasgow West End</p>
+    <a class="text-link hero-enquire" href="#enquire">Enquire now</a>
   </section>
 
   <section class="section" aria-labelledby="room-title">
@@ -145,10 +146,30 @@ const pad = (n: number) => String(n).padStart(2, '0');
           </div>
         </fieldset>
 
+        <fieldset>
+          <legend>Your event <span class="opt">(optional)</span></legend>
+          <div class="field field--full">
+            <label for="f-date">Date</label>
+            <input id="f-date" name="date" type="date" />
+          </div>
+          <div class="field field--full">
+            <label for="f-details">Event details</label>
+            <textarea id="f-details" name="details" rows="4" placeholder="Type of event, number of guests, timings…"></textarea>
+          </div>
+        </fieldset>
+
         <p class="form-small">We'll only use your details to reply to this enquiry.</p>
         <button class="form-submit" type="submit">Send enquiry</button>
         <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
       </form>
+
+      <div class="enquiry-done" id="enquiry-done" tabindex="-1" hidden>
+        <p class="eyebrow">Enquiry received</p>
+        <span class="divider" aria-hidden="true"></span>
+        <p class="lede" id="done-thanks">Thank you. We'll be in touch soon.</p>
+        <dl class="done-summary" id="done-summary"></dl>
+        <button class="text-link done-again" type="button" id="done-again">Send another enquiry</button>
+      </div>
 
       <p class="form-alt">
         Or contact us directly:
@@ -164,6 +185,35 @@ const pad = (n: number) => String(n).padStart(2, '0');
     const btn = form.querySelector<HTMLButtonElement>('.form-submit')!;
     const endpoint = form.dataset.endpoint ?? '';
     const inbox = form.dataset.email ?? '';
+
+    // No past dates
+    const now = new Date();
+    (form.elements.namedItem('date') as HTMLInputElement).min = new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+    const pretty = (d: string) =>
+      d ? new Date(`${d}T12:00`).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) : '';
+
+    // Confirmation shown in place of the form once sent
+    const done = document.getElementById('enquiry-done')!;
+    const showDone = (name: string, rows: [string, string][]) => {
+      document.getElementById('done-thanks')!.textContent = `Thank you, ${name.split(' ')[0]}. We'll be in touch soon.`;
+      const dl = document.getElementById('done-summary')!;
+      dl.replaceChildren(...rows.filter(([, v]) => v).map(([k, v]) => {
+        const row = document.createElement('div');
+        const dt = document.createElement('dt'); dt.textContent = k;
+        const dd = document.createElement('dd'); dd.textContent = v;
+        row.append(dt, dd); return row;
+      }));
+      form.hidden = true;
+      done.hidden = false;
+      done.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      done.focus({ preventScroll: true });
+    };
+    document.getElementById('done-again')!.addEventListener('click', () => {
+      done.hidden = true;
+      form.hidden = false;
+      say('');
+      (form.elements.namedItem('name') as HTMLInputElement).focus();
+    });
 
     // Phone or email: one field that switches to match the choice
     const contact = form.elements.namedItem('contact') as HTMLInputElement;
@@ -218,7 +268,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
       const save = fetch('/api/enquire/', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ space, name: v('name'), method: m, contact: v('contact'), _honey: v('_honey') }),
+        body: JSON.stringify({ space, name: v('name'), method: m, contact: v('contact'), date: v('date'), details: v('details'), _honey: v('_honey') }),
       }).then(async (res) => {
         const json = await res.json().catch(() => ({}));
         if (!res.ok || !json.ok) throw new Error('Not saved');
@@ -235,19 +285,25 @@ const pad = (n: number) => String(n).padStart(2, '0');
           Space: space,
           Name: v('name'),
           [how]: v('contact'),
+          ...(v('date') ? { Date: pretty(v('date')) } : {}),
+          ...(v('details') ? { 'Event details': v('details') } : {}),
         }),
       }).then(async (res) => {
         const json = await res.json().catch(() => ({}));
         if (!res.ok || String(json.success) !== 'true') throw new Error(json.message || 'Not sent');
       });
       try {
-        // Sent if either the admin page or the email got it
-        const results = await Promise.allSettled([save, mail]);
-        if (!results.some((r) => r.status === 'fulfilled')) throw new Error('Not sent');
+        // Confirm as soon as either the admin page or the email has it (the other carries on)
+        await Promise.any([save, mail]);
+        showDone(v('name'), [
+          ['Space', space],
+          ['Date', pretty(v('date'))],
+          [how, v('contact')],
+        ]);
         form.reset();
         syncMethod();
         form.classList.remove('was-validated');
-        say("Thank you. We'll be in touch soon.");
+        say('');
       } catch {
         say(`Sorry, that didn't send. Please email ${inbox} or call us instead.`, false);
       } finally {

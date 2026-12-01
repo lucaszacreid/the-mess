@@ -930,3 +930,14 @@ main [id] { scroll-margin-top: calc(var(--header-h) + 24px); }
 .menu-milks { margin: -16px 0 32px; padding-left: 0.3em; font-size: 0.625rem; color: var(--fg-dim); }
 @media (max-width: 767px) { .menu-milks { font-size: 0.75rem; } }
 .enquiry-form .space-option span { height: 100%; }
+
+/* ---------- Private hire: quick link and confirmation ---------- */
+.hero-enquire { display: inline-block; margin-top: 28px; }
+.enquiry-done { text-align: center; padding: 48px 0 8px; outline: none; }
+.enquiry-done .divider { margin: 18px auto 26px; }
+.enquiry-done .lede { margin-bottom: 30px; }
+.done-summary { display: grid; gap: 14px; max-width: 360px; margin: 0 auto 34px; }
+.done-summary dt { font-size: 0.625rem; color: var(--fg-dim); }
+.done-summary dd { text-transform: none; letter-spacing: 0.08em; }
+.done-again { background: none; border: 0; padding: 0; font: inherit; color: inherit; letter-spacing: inherit; text-transform: inherit; cursor: pointer; }
+.enquiry-form legend .opt { opacity: 0.6; }
