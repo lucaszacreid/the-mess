@@ -253,20 +253,38 @@ const pad = (n: number) => String(n).padStart(2, '0');
 
       btn.disabled = true;
       say('Sending…');
-      try {
-        const res = await fetch(endpoint, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify({
-            _subject: `Hire enquiry, ${space}: ${pretty(v('date'))}, ${time}`,
-            _template: 'table',
-            _captcha: 'false',
-            _replyto: v('email'),
-            ...enquiry,
-          }),
-        });
+      // 1. Saved to the admin page (/admin/)
+      const save = fetch('/api/enquire', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          space, name: v('name'), email: v('email'), phone: v('phone'), date: v('date'),
+          start_time: v('start_time'), end_time: v('end_time'), guests: v('guests'),
+          use: v('use'), details: v('details'), _honey: v('_honey'),
+        }),
+      }).then(async (res) => {
+        const json = await res.json().catch(() => ({}));
+        if (!res.ok || !json.ok) throw new Error('Not saved');
+      });
+      // 2. Emailed to the inbox as well
+      const mail = fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          _subject: `Hire enquiry, ${space}: ${pretty(v('date'))}, ${time}`,
+          _template: 'table',
+          _captcha: 'false',
+          _replyto: v('email'),
+          ...enquiry,
+        }),
+      }).then(async (res) => {
         const json = await res.json().catch(() => ({}));
         if (!res.ok || String(json.success) !== 'true') throw new Error(json.message || 'Not sent');
+      });
+      try {
+        // Sent if either the admin page or the email got it
+        const results = await Promise.allSettled([save, mail]);
+        if (!results.some((r) => r.status === 'fulfilled')) throw new Error('Not sent');
         form.reset();
         form.classList.remove('was-validated');
         say("Thank you. Your enquiry has been sent and we'll be in touch soon.");
