@@ -43,7 +43,7 @@ Priority: **High** blocks the main pages (Phases 2–4). **Med** improves rankin
 
 | Placeholder | What's needed | Owner | Priority |
 |---|---|---|---|
-| `{{THERAPIES}}` | ✅ Reiki, with a resident practitioner in the Wellness Room (also available to hire) | You | High |
+| `{{THERAPIES}}` | ✅ Reiki, with a resident practitioner in the Wellness Room | You | High |
 | `{{THERAPY_PRICES}}` | Price and length of each session | You | High |
 | `{{THERAPY_BOOKING_URL}}` | How to book (link, phone, Fresha, Treatwell…) | You | High |
 | `{{PRACTITIONERS}}` | Resident Reiki practitioner (name and bio optional, with her OK) | You | Med |
@@ -71,7 +71,7 @@ Priority: **High** blocks the main pages (Phases 2–4). **Med** improves rankin
 | `{{AMENITIES}}` | ✅ Wi-Fi throughout, dogs welcome, card and cash. Still open: step-free access, accessible toilet | You | Med |
 | `{{SOCIALS}}` | Facebook, TikTok, TripAdvisor, ClassPass/Fresha/Treatwell profile links | You | Med |
 | `{{VOUCHERS}}` | Do you sell gift vouchers (online or in store)? | You | Med |
-| `{{PRIVATE_HIRE}}` | ✅ Mess Room (any event), Wellness Room, café in the evenings: /mess-room/ with enquiry form. Still open: capacities, rates | You | Low |
+| `{{PRIVATE_HIRE}}` | ✅ Mess Room and café (main room), any event: /mess-room/ with enquiry form. Still open: capacities, rates | You | Low |
 | `{{EVENTS}}` | Any workshops, sound baths, pop-ups or run clubs with dates | You | Low |
 
 ## Accounts and settings (off-site)

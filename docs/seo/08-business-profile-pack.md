@@ -18,7 +18,7 @@ Why it matters: 92% of profile views come from Google Maps on phones, and fewer 
 
 ## 2. Description (Edit profile → About → Description, max 750 characters)
 
-> The Mess Concept is a concept store at 37 Otago Street in Glasgow's West End, a short walk from Kelvinbridge Subway. We bring together speciality coffee and artisan pastries, reformer Pilates, calm wellbeing sessions including Reiki, one-off homeware pieces sourced from around the world, including a collection of Taschen books to browse and buy in store, with interior design services available. The Mess Room, the Wellness Room and the café in the evenings are available to hire for any event. Wi-Fi throughout, dogs welcome, card and cash accepted. Open every day, 8am–6pm.
+> The Mess Concept is a concept store at 37 Otago Street in Glasgow's West End, a short walk from Kelvinbridge Subway. We bring together speciality coffee and artisan pastries, reformer Pilates, calm wellbeing sessions including Reiki, one-off homeware pieces sourced from around the world, including a collection of Taschen books to browse and buy in store, with interior design services available. The Mess Room and the café, our main room, are available to hire for any event. Wi-Fi throughout, dogs welcome, card and cash accepted. Open every day, 8am–6pm.
 
 ## 3. Website and links (Edit profile → Contact)
 
@@ -39,8 +39,7 @@ Why it matters: 92% of profile views come from Google Maps on phones, and fewer 
 | Home goods store | Taschen books | A collection of Taschen books to choose from and buy. In store only. | — |
 | Interior designer | Interior design services | [needs your info: what's included] | Enquire |
 | Event venue | Mess Room hire | A panelled room with a stone fireplace, chandelier and stained-glass windows, available for any event. Enquire at themessconcept.co.uk/mess-room/ | Enquire |
-| Event venue | Wellness Room hire | A calm, quiet room, available to hire. Enquire at themessconcept.co.uk/mess-room/ | Enquire |
-| Event venue | Evening café hire | The main café space, available to hire in the evenings. Enquire at themessconcept.co.uk/mess-room/ | Enquire |
+| Event venue | Café hire | The café, our main room, available to hire for any event. Enquire at themessconcept.co.uk/mess-room/ | Enquire |
 
 Wellness wording must stay within `docs/seo/06-compliance.md`: relaxation only, no treatment or health claims.
 

@@ -48,9 +48,9 @@ export const offerings: Offering[] = [
       { q: 'Is there Wi-Fi?', a: 'Yes, Wi-Fi is available across the café.' },
       { q: 'Are dogs welcome?', a: 'Yes, dogs are welcome.' },
       { q: 'Do you take cash?', a: 'We accept card and cash.' },
-      { q: 'Can I hire the café?', a: 'Yes, the café is available to hire in the evenings, along with the Mess Room and the Wellness Room. Send an enquiry from our Private Hire page.' },
+      { q: 'Can I hire the café?', a: 'Yes, the café (our main room) is available to hire, as is the Mess Room. Send an enquiry from our Private Hire page.' },
     ],
-    cta: { href: '/mess-room/?space=cafe-evening#enquire', label: 'Hire the café in the evening' },
+    cta: { href: '/mess-room/?space=cafe#enquire', label: 'Hire the café' },
   },
   {
     slug: 'interiors',
@@ -98,8 +98,6 @@ export const offerings: Offering[] = [
     schemaDesc: 'Relaxation and wellbeing sessions, including Reiki, in the Wellness Room.',
     about: [
       'Reiki sessions take place in our Wellness Room with our resident Reiki practitioner.',
-      'The Wellness Room is also available to hire.',
     ],
-    cta: { href: '/mess-room/?space=wellness-room#enquire', label: 'Hire the Wellness Room' },
   },
 ];

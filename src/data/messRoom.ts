@@ -10,12 +10,9 @@ export const messRoom = {
   ],
   width: 1500,
   height: 2000,
-  // Spaces that can be hired (value is used in links: /mess-room/?space=wellness-room#enquire)
+  // Spaces that can be hired (value is used in links: /mess-room/?space=cafe#enquire)
   spaces: [
     { value: 'mess-room', label: 'The Mess Room' },
-    { value: 'wellness-room', label: 'The Wellness Room' },
-    { value: 'cafe-evening', label: 'The café (evenings)' },
-    { value: 'not-sure', label: 'Not sure yet' },
+    { value: 'cafe', label: 'The café (main room)' },
   ],
-  uses: ['Private event', 'Workshop or class', 'Photo or film shoot', 'Meeting', 'Pop-up', 'Other'],
 };

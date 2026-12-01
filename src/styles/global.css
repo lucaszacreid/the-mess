@@ -753,6 +753,7 @@ main [id] { scroll-margin-top: calc(var(--header-h) + 24px); }
 }
 .field--full { grid-column: 1 / -1; }
 .field--pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.enquiry-form .field-label { display: block; margin-bottom: 8px; padding-left: 0.3em; font-size: 0.625rem; }
 .enquiry-form label {
   display: block;
   margin-bottom: 8px;
@@ -923,7 +924,7 @@ main [id] { scroll-margin-top: calc(var(--header-h) + 24px); }
 .space-option:hover span { border-color: var(--fg); color: var(--fg); }
 .space-option input:checked + span { background: var(--fg); color: var(--bg); border-color: var(--fg); }
 .space-option input:focus-visible + span { outline: 1px solid var(--fg); outline-offset: 3px; }
-@media (min-width: 640px) { .space-options { grid-template-columns: repeat(4, 1fr); } }
+/* two spaces and two contact choices: side by side at every width */
 @media (max-width: 767px) { .space p, .space-note, .space-option span { font-size: 0.75rem; } }
 .local-note.amenities { margin-top: 10px; }
 .menu-milks { margin: -16px 0 32px; padding-left: 0.3em; font-size: 0.625rem; color: var(--fg-dim); }

@@ -1,5 +1,5 @@
 ---
-// /mess-room/: private hire enquiries (the Mess Room, the Wellness Room and the café in the evenings).
+// /mess-room/: private hire enquiries (the Mess Room and the café, our main room).
 import Base from '../layouts/Base.astro';
 import { business } from '../data/business';
 import { messRoom } from '../data/messRoom';
@@ -8,9 +8,9 @@ import { ids } from '../data/schema';
 const site = Astro.site?.toString().replace(/\/$/, '') ?? '';
 const path = '/mess-room/';
 const url = site + path;
-const title = 'Private Hire: Mess Room, Wellness Room & Café, Glasgow | THE MESS';
+const title = 'Private Hire: The Mess Room & Café, Glasgow West End | THE MESS';
 const description =
-  "Hire the Mess Room, the Wellness Room or the café in the evenings at THE MESS, 37 Otago Street, Glasgow West End, for any event. Wi-Fi throughout.";
+  "Hire the Mess Room or the café, our main room, at THE MESS, 37 Otago Street, Glasgow West End, for any event. Wi-Fi throughout.";
 const { email, phone, phoneHref, enquiryEndpoint } = business;
 
 const jsonLd = {
@@ -44,7 +44,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
   <section class="page-hero" id="top" aria-labelledby="page-title">
     <h1 class="page-title page-title--long" id="page-title">Private Hire</h1>
     <span class="divider" aria-hidden="true"></span>
-    <p class="page-sub">The Mess Room · The Wellness Room · The café, evenings</p>
+    <p class="page-sub">The Mess Room · The café</p>
     <p class="page-place">{business.street} · Glasgow West End</p>
   </section>
 
@@ -93,14 +93,9 @@ const pad = (n: number) => String(n).padStart(2, '0');
       <h2 class="eyebrow" id="spaces-title">Also available</h2>
       <div class="space-list">
         <div class="space">
-          <h3>The Wellness Room</h3>
-          <p>A calm, quiet room, home to our Reiki sessions, also available to hire.</p>
-          <a class="text-link" href="?space=wellness-room#enquire">Enquire</a>
-        </div>
-        <div class="space">
-          <h3>The café, evenings</h3>
-          <p>Our main coffee space, available to hire in the evenings.</p>
-          <a class="text-link" href="?space=cafe-evening#enquire">Enquire</a>
+          <h3>The café</h3>
+          <p>Our main room, the coffee space, available to hire for any event.</p>
+          <a class="text-link" href="?space=cafe#enquire">Enquire</a>
         </div>
       </div>
       <p class="space-note">Wi-Fi throughout · Dogs welcome · Card and cash accepted</p>
@@ -131,50 +126,22 @@ const pad = (n: number) => String(n).padStart(2, '0');
             <label for="f-name">Name</label>
             <input id="f-name" name="name" type="text" autocomplete="name" required />
           </div>
-          <div class="field">
-            <label for="f-email">Email</label>
-            <input id="f-email" name="email" type="email" autocomplete="email" required />
-          </div>
-          <div class="field">
-            <label for="f-phone">Phone <span class="opt">(optional)</span></label>
-            <input id="f-phone" name="phone" type="tel" autocomplete="tel" />
-          </div>
-        </fieldset>
-
-        <fieldset>
-          <legend>When</legend>
-          <div class="field">
-            <label for="f-date">Date</label>
-            <input id="f-date" name="date" type="date" required />
-          </div>
-          <div class="field field--pair">
-            <div>
-              <label for="f-start">From</label>
-              <input id="f-start" name="start_time" type="time" step="900" required />
-            </div>
-            <div>
-              <label for="f-end">Until <span class="opt">(optional)</span></label>
-              <input id="f-end" name="end_time" type="time" step="900" />
+          <div class="field field--full">
+            <span class="field-label" id="f-method-label">Best way to reach you</span>
+            <div class="space-options contact-options" role="radiogroup" aria-labelledby="f-method-label">
+              <label class="space-option">
+                <input type="radio" name="method" value="phone" checked />
+                <span>Phone</span>
+              </label>
+              <label class="space-option">
+                <input type="radio" name="method" value="email" />
+                <span>Email</span>
+              </label>
             </div>
           </div>
-          <div class="field">
-            <label for="f-guests">Number of people <span class="opt">(optional)</span></label>
-            <input id="f-guests" name="guests" type="number" min="1" inputmode="numeric" />
-          </div>
-        </fieldset>
-
-        <fieldset>
-          <legend>What it's for</legend>
           <div class="field field--full">
-            <label for="f-use">Type of booking</label>
-            <select id="f-use" name="use" required>
-              <option value="">Choose one</option>
-              {messRoom.uses.map((u) => <option>{u}</option>)}
-            </select>
-          </div>
-          <div class="field field--full">
-            <label for="f-details">Tell us more</label>
-            <textarea id="f-details" name="details" rows="5" required></textarea>
+            <label for="f-contact" id="f-contact-label">Phone number</label>
+            <input id="f-contact" name="contact" type="tel" autocomplete="tel" inputmode="tel" required />
           </div>
         </fieldset>
 
@@ -198,16 +165,25 @@ const pad = (n: number) => String(n).padStart(2, '0');
     const endpoint = form.dataset.endpoint ?? '';
     const inbox = form.dataset.email ?? '';
 
-    // No past dates
-    const today = new Date();
-    const iso = new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
-    (form.elements.namedItem('date') as HTMLInputElement).min = iso;
+    // Phone or email: one field that switches to match the choice
+    const contact = form.elements.namedItem('contact') as HTMLInputElement;
+    const contactLabel = document.getElementById('f-contact-label')!;
+    const method = () => (form.querySelector<HTMLInputElement>('input[name="method"]:checked')?.value ?? 'phone') as 'phone' | 'email';
+    const syncMethod = () => {
+      const m = method();
+      contact.type = m === 'email' ? 'email' : 'tel';
+      contact.autocomplete = m === 'email' ? 'email' : 'tel';
+      contact.inputMode = m === 'email' ? 'email' : 'tel';
+      contactLabel.textContent = m === 'email' ? 'Email address' : 'Phone number';
+    };
+    form.querySelectorAll('input[name="method"]').forEach((r) => r.addEventListener('change', () => { syncMethod(); contact.focus(); }));
+    syncMethod();
 
     const say = (msg: string, ok = true) => {
       status.textContent = msg;
       status.classList.toggle('is-error', !ok);
     };
-    // Preselect the space from links like ?space=wellness-room
+    // Preselect the space from links like ?space=cafe
     const pre = new URLSearchParams(location.search).get('space');
     const preInput = pre ? form.querySelector<HTMLInputElement>(`input[name="space"][value="${CSS.escape(pre)}"]`) : null;
     if (preInput) preInput.checked = true;
@@ -219,9 +195,6 @@ const pad = (n: number) => String(n).padStart(2, '0');
         if (inp) { e.preventDefault(); inp.checked = true; history.replaceState(null, '', `?space=${val}#enquire`); document.getElementById('enquire')?.scrollIntoView({ behavior: 'smooth' }); inp.focus({ preventScroll: true }); }
       }),
     );
-
-    const pretty = (d: string) =>
-      d ? new Date(`${d}T12:00`).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) : '';
 
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -235,21 +208,9 @@ const pad = (n: number) => String(n).padStart(2, '0');
       const data = new FormData(form);
       if (data.get('_honey')) return; // filled in by a bot
       const v = (k: string) => String(data.get(k) ?? '').trim();
-      const time = `${v('start_time')}${v('end_time') ? ` – ${v('end_time')}` : ''}`;
       const space = form.querySelector<HTMLInputElement>('input[name="space"]:checked')?.dataset.label ?? '';
-
-      // The email arrives as a table with these rows, in this order
-      const enquiry: Record<string, string> = {
-        Space: space,
-        Name: v('name'),
-        Email: v('email'),
-        Phone: v('phone') || '—',
-        Date: pretty(v('date')),
-        Time: time,
-        'Number of people': v('guests') || '—',
-        'Type of booking': v('use'),
-        Details: v('details'),
-      };
+      const m = method();
+      const how = m === 'email' ? 'Email' : 'Phone';
 
       btn.disabled = true;
       say('Sending…');
@@ -257,25 +218,23 @@ const pad = (n: number) => String(n).padStart(2, '0');
       const save = fetch('/api/enquire/', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          space, name: v('name'), email: v('email'), phone: v('phone'), date: v('date'),
-          start_time: v('start_time'), end_time: v('end_time'), guests: v('guests'),
-          use: v('use'), details: v('details'), _honey: v('_honey'),
-        }),
+        body: JSON.stringify({ space, name: v('name'), method: m, contact: v('contact'), _honey: v('_honey') }),
       }).then(async (res) => {
         const json = await res.json().catch(() => ({}));
         if (!res.ok || !json.ok) throw new Error('Not saved');
       });
-      // 2. Emailed to the inbox as well
+      // 2. Emailed to the inbox as well (arrives as a table with these rows)
       const mail = fetch(endpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({
-          _subject: `Hire enquiry, ${space}: ${pretty(v('date'))}, ${time}`,
+          _subject: `Hire enquiry, ${space}: ${v('name')}`,
           _template: 'table',
           _captcha: 'false',
-          _replyto: v('email'),
-          ...enquiry,
+          ...(m === 'email' ? { _replyto: v('contact') } : {}),
+          Space: space,
+          Name: v('name'),
+          [how]: v('contact'),
         }),
       }).then(async (res) => {
         const json = await res.json().catch(() => ({}));
@@ -286,8 +245,9 @@ const pad = (n: number) => String(n).padStart(2, '0');
         const results = await Promise.allSettled([save, mail]);
         if (!results.some((r) => r.status === 'fulfilled')) throw new Error('Not sent');
         form.reset();
+        syncMethod();
         form.classList.remove('was-validated');
-        say("Thank you. Your enquiry has been sent and we'll be in touch soon.");
+        say("Thank you. We'll be in touch soon.");
       } catch {
         say(`Sorry, that didn't send. Please email ${inbox} or call us instead.`, false);
       } finally {

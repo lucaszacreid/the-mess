@@ -2,11 +2,8 @@
 import { randomBytes } from 'node:crypto';
 import { saveEnquiry } from './_enquiries.js';
 
-const LIMITS = {
-  space: 60, name: 120, email: 200, phone: 40, date: 10, start_time: 5, end_time: 5,
-  guests: 6, use: 60, details: 4000,
-};
-const REQUIRED = ['space', 'name', 'email', 'date', 'start_time', 'use', 'details'];
+const LIMITS = { space: 60, name: 120, method: 5, contact: 200 };
+const REQUIRED = ['space', 'name', 'contact'];
 
 const json = (body, status = 200) =>
   Response.json(body, { status, headers: { 'Cache-Control': 'no-store' } });
@@ -31,8 +28,9 @@ export async function POST(request) {
     e[key] = String(body[key] ?? '').trim().slice(0, max);
   }
   if (REQUIRED.some((k) => !e[k])) return json({ ok: false, error: 'Missing fields' }, 400);
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e.email)) return json({ ok: false, error: 'Bad email' }, 400);
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(e.date)) return json({ ok: false, error: 'Bad date' }, 400);
+  if (e.method !== 'email') e.method = 'phone';
+  if (e.method === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e.contact)) return json({ ok: false, error: 'Bad email' }, 400);
+  if (e.method === 'phone' && (e.contact.replace(/\D/g, '').length < 7 || /[^\d\s+()-]/.test(e.contact))) return json({ ok: false, error: 'Bad phone' }, 400);
 
   const id = `${Date.now()}-${randomBytes(4).toString('hex')}`;
   try {
